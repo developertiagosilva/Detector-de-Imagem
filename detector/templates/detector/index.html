@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detector YOLO</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+
+            background: #111;
+
+            color: white;
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            padding: 40px;
+        }
+
+        .container{
+
+            max-width: 1000px;
+
+            margin: auto;
+        }
+
+        .card{
+
+            background: #1f1f1f;
+
+            padding: 30px;
+
+            border-radius: 12px;
+        }
+
+        h1{
+
+            margin-bottom: 30px;
+
+            font-size: 45px;
+        }
+
+        input[type="file"]{
+
+            margin-bottom: 20px;
+
+            color: white;
+        }
+
+        button{
+
+            background: #43a047;
+
+            border: none;
+
+            color: white;
+
+            padding: 15px 25px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            margin-bottom: 30px;
+        }
+
+        button:hover{
+
+            background: #388e3c;
+        }
+
+        img{
+
+            width: 100%;
+
+            max-width: 700px;
+
+            border-radius: 10px;
+
+            margin-top: 20px;
+        }
+
+        h2{
+
+            margin-top: 30px;
+
+            margin-bottom: 15px;
+        }
+
+        ul{
+
+            margin-left: 20px;
+
+            margin-top: 10px;
+        }
+
+        li{
+
+            margin-bottom: 10px;
+
+            font-size: 18px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>Detector de Objetos com YOLO</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <input
+                type="file"
+                name="imagem"
+                required
+            >
+
+            <br>
+
+            <button type="submit">
+                Detectar Objetos
+            </button>
+
+        </form>
+
+        {% if imagem_resultado %}
+
+            <h2>Imagem Detectada</h2>
+
+            <img src="{{ imagem_resultado }}">
+
+            <h2>Objetos Encontrados:</h2>
+
+            <ul>
+
+                {% for objeto in objetos %}
+
+                    <li>
+                        {{ objeto.nome }}
+                        ({{ objeto.confianca }}%)
+                    </li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
